@@ -14,7 +14,7 @@ namespace Практическая_работа_7_ПМ
         public string Status { get; set; }
         public Robot()
         {
-            Name = "Тобби";
+            Name = "Тедди";
             Type = "Охранник";
             Battery = 94;
             Status = "Готов";
