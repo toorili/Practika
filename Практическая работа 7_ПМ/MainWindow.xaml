@@ -1,0 +1,52 @@
+﻿<Window x:Class="Практическая_работа_7_ПМ.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Практическая_работа_7_ПМ"
+        mc:Ignorable="d"
+        Title="Робот-помощник" Height="550" Width="800"
+        WindowStartupLocation="CenterScreen">
+
+    <Window.Background>
+        <LinearGradientBrush x:Name="MainWindowGradient" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop x:Name="StartColor" Color="#F2D3D3" Offset="0.0"/>
+            <GradientStop x:Name="EndColor" Color="#E0E0E0" Offset="1.0"/>
+        </LinearGradientBrush>
+    </Window.Background>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="350"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Image x:Name="RobotImage" Grid.Column="0" Stretch="Uniform" Margin="20"/>
+
+        <StackPanel Grid.Column="1" Margin="10, 15, 20, 15">
+
+            <TextBlock Text="Выберите тип робота:" FontWeight="Bold" FontSize="13" Margin="0,0,0,5"/>
+
+            <ComboBox x:Name="cmbType" SelectionChanged="CmbSelect_Changed" FontSize="13" Padding="5" Margin="0,0,0,10" Background="White">
+                <ComboBoxItem Content="Помощник"/>
+                <ComboBoxItem Content="Уборщик"/>
+                <ComboBoxItem Content="Охранник"/>
+            </ComboBox>
+
+            <UniformGrid Columns="2" Margin="0,0,0,10">
+                <Button Content="Зарядка" Click="BtnCharge_Click" Margin="2" Padding="5" Height="30"/>
+                <Button Content="Работа" Click="BtnWork_Click" Margin="2" Padding="5" Height="30"/>
+                <Button Content="Ремонт" Click="BtnFix_Click" Margin="2" Padding="5" Height="30"/>
+                <Button Content="Перезагрузка" Click="BtnReset_Click" Margin="2" Padding="5" Height="30"/>
+            </UniformGrid>
+
+            <Button Content="Диагностика" Click="BtnTest_Click" Margin="2,0,2,10" Padding="5" Height="30"/>
+
+            <TextBlock Text="Состояние робота:" FontWeight="Bold" FontSize="13" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtState" IsReadOnly="True" Height="75" Background="White" Opacity="0.9" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontSize="12" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Журнал действий:" FontWeight="Bold" FontSize="13" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtLog" IsReadOnly="True" Height="110" Background="White" Opacity="0.9" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" FontSize="12"/>
+        </StackPanel>
+    </Grid>
+</Window>
