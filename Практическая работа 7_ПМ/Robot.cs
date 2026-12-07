@@ -16,7 +16,7 @@ namespace Практическая_работа_7_ПМ
         {
             Name = "Тедди";
             Type = "Охранник";
-            Battery = 94;
+            Battery = 90;
             Status = "Готов";
         }
 
